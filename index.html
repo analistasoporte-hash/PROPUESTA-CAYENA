@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="icon" type="image/png" href="logo-sos.png">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js"></script>
 
 <style>
   :root {
@@ -230,8 +233,6 @@
     margin-top: 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
   }
   #map, #map-propuesta { height: 530px; width: 100%; background: #080D18; }
-  /* Mantiene el aspecto oscuro de la propuesta usando teselas OSM gratuitas. */
-  .leaflet-tile-pane { filter: grayscale(1) invert(1) hue-rotate(180deg) brightness(.78) contrast(.92); }
   .map-legend { display: flex; flex-wrap: wrap; gap: 20px; padding: 16px 24px; border-top: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--text-dim); letter-spacing: .5px; background: var(--panel-2); }
   .map-legend .item { display: flex; align-items: center; gap: 8px; }
   .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; box-shadow: 0 0 6px rgba(0,0,0,0.5); }
@@ -1082,11 +1083,11 @@ function createMapInstance(elementId, interactive) {
     attributionControl: interactive
   }).setView([10.978, -74.808], 12);
 
-  // OpenStreetMap estándar: no requiere API key ni cuenta.
-  // El filtro CSS aplica una apariencia oscura sin alterar los datos del mapa.
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  // OpenFreeMap: cartografía vectorial gratuita, sin API key ni registro.
+  // Se mantiene Leaflet como motor de interacción para conservar marcadores y geocercas.
+  L.maplibreGL({
+    style: 'https://tiles.openfreemap.org/styles/dark',
+    attribution: '&copy; <a href="https://openfreemap.org/">OpenFreeMap</a> · Datos de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
 
   return map;
