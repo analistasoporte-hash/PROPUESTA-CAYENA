@@ -1080,9 +1080,12 @@ function createMapInstance(elementId, interactive) {
     attributionControl: interactive
   }).setView([10.978, -74.808], 12);
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; OpenStreetMap contributors'
+  // CARTO Dark: mapa base gratuito, sin API key, con estilo oscuro coherente
+  // con la propuesta táctica. Conserva Leaflet, marcadores y geocercas.
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd',
+    maxZoom: 20,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
   }).addTo(map);
 
   return map;
